@@ -1,0 +1,100 @@
+/* Thirstlings legal and support pages. Plain CSS: no web fonts, no external files. */
+:root {
+  --ink: #173a4f;
+  --ink-soft: #4f6879;
+  --lagoon: #19a7ce;
+  --link: #08698c;
+  --mist: #eaf8fc;
+  --track: #d3eef6;
+  --placeholder-bg: #fff1d9;
+  --placeholder-fg: #7a4a06;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main { flex: 1 0 auto; width: 100%; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 1; }
+header.site {
+  background: var(--mist);
+  border-bottom: 1px solid var(--track);
+}
+header.site .inner, main, footer.site .inner {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+header.site .inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1.5rem;
+  padding-top: .9rem;
+  padding-bottom: .9rem;
+}
+.brand { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; }
+.brand img.icon { width: 40px; height: 40px; border-radius: 9px; }
+.brand img.wordmark { height: 30px; width: auto; }
+nav ul { list-style: none; display: flex; gap: 1.25rem; margin: 0; padding: 0; }
+nav a { color: var(--ink); font-weight: 600; text-decoration: none; padding: .35rem 0; border-bottom: 2px solid transparent; }
+nav a:hover, nav a[aria-current="page"] { border-bottom-color: var(--lagoon); }
+main { padding-top: 2rem; padding-bottom: 3rem; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .5rem; }
+h2 { font-size: 1.35rem; line-height: 1.3; margin: 2.25rem 0 .5rem; }
+h3 { font-size: 1.1rem; margin: 1.5rem 0 .25rem; }
+p, ul { margin: 0 0 1rem; }
+ul { padding-left: 1.25rem; }
+li { margin-bottom: .4rem; }
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible, nav a:focus-visible { outline: 3px solid var(--lagoon); outline-offset: 2px; border-radius: 3px; }
+.lead { font-size: 1.2rem; color: var(--ink-soft); }
+.meta { color: var(--ink-soft); }
+.placeholder {
+  background: var(--placeholder-bg);
+  color: var(--placeholder-fg);
+  font-weight: 700;
+  padding: 0 .3em;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.summary {
+  background: var(--mist);
+  border: 1px solid var(--track);
+  border-radius: 14px;
+  padding: 1rem 1.25rem .25rem;
+  margin: 1.5rem 0;
+}
+.summary h2 { margin-top: 0; }
+.hero { text-align: center; padding: 1.5rem 0 .5rem; }
+.hero img { width: 128px; height: 128px; border-radius: 28px; box-shadow: 0 6px 18px rgba(23, 58, 79, .18); }
+.hero h1 { margin-top: 1.25rem; }
+.cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); margin-top: 2rem; }
+.card {
+  display: block;
+  border: 1px solid var(--track);
+  border-radius: 14px;
+  padding: 1.1rem 1.25rem;
+  text-decoration: none;
+  color: var(--ink);
+  background: #fff;
+}
+.card:hover { border-color: var(--lagoon); }
+.card strong { display: block; font-size: 1.15rem; color: var(--link); }
+.faq h2 { font-size: 1.2rem; }
+footer.site { border-top: 1px solid var(--track); background: var(--mist); }
+footer.site .inner { padding-top: 1rem; padding-bottom: 1.5rem; font-size: .95rem; color: var(--ink-soft); }
+@media (max-width: 30rem) {
+  h1 { font-size: 1.7rem; }
+  .brand img.wordmark { height: 26px; }
+}
